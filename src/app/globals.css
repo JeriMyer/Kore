@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/*
+ * Kore design tokens (docs/spec.md §8). Paystack-like: white surfaces, navy ink,
+ * one accent that comes from the school's brand colour (--brand, set per school
+ * by brandStyle()). Semantic colours are for status only. Light mode first.
+ */
+:root {
+  --brand: #0ba4db;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #011b33;
+  --color-ink-2: #1d3557;
+  --color-body: #3e5571;
+  --color-mute: #6c7a8e;
+  --color-rule: #e3eaf1;
+  --color-rule-2: #cbd6e2;
+  --color-paper: #f5f8fb;
+  --color-paper-2: #edf2f7;
+  --color-surface: #ffffff;
+
+  --color-brand: var(--brand);
+  --color-brand-soft: color-mix(in srgb, var(--brand) 11%, white);
+  --color-brand-ink: color-mix(in srgb, var(--brand) 70%, #011b33);
+
+  --color-ok: #0a8f6c;
+  --color-ok-soft: #e1f5ee;
+  --color-warn: #b8650f;
+  --color-warn-soft: #fbefdf;
+  --color-danger: #c8392b;
+  --color-danger-soft: #fbe9e7;
+  --color-info: #3b6fd9;
+  --color-info-soft: #e8effc;
+
+  --radius-card: 12px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  color: var(--color-ink);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

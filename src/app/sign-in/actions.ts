@@ -39,7 +39,14 @@ export async function verifyCode(_: SignInState, form: FormData): Promise<SignIn
   const supabase = await createClient();
   const { error } = await supabase.auth.verifyOtp({ phone: parsed.data.phone, token: parsed.data.code, type: "sms" });
   if (error) {
-    return { step: "code", phone, error: "That code didn’t work. Check it, or send a new one." };
+    const expired = /expired/i.test(error.message);
+    return {
+      step: "code",
+      phone,
+      error: expired
+        ? `That code has expired or doesn’t match. Tap “Send a new code” and enter it within a few minutes. (${error.message})`
+        : `That code didn’t work. Check it, or send a new one. (${error.message})`,
+    };
   }
   // Link any staff invites or guardian records waiting for this number.
   await supabase.rpc("claim_by_phone");

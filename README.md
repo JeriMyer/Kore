@@ -1,4 +1,5 @@
 # Kore
+Kore is a white-label school management app for Nigerian private schools. It connects admins, teachers and parents in one place, from fee billing and payment to attendance and the term calendar.
 
 The operating system for Nigerian private schools: one place for the proprietor, bursar, teachers, gate and parents. Multi-tenant (one database, every school isolated by row-level security), phone-number sign-in, and the school's own colour on every screen.
 
